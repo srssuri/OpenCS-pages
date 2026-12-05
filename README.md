@@ -2,7 +2,7 @@
 
 **Create a page that feels like you.**
 
-OpenCS Pages is a free, browser-based profile page builder. Customize your identity, style your page, add social links, preview the result live, then export it as a standalone HTML file.
+OpenCS Pages is a free, browser-based profile page builder. Customize your identity, style your page, add social links and music, preview the result live, then export it as a standalone HTML file.
 
 > Current status: frontend prototype. Profile data is stored locally in your browser.
 
@@ -11,8 +11,12 @@ OpenCS Pages is a free, browser-based profile page builder. Customize your ident
 - Profile identity: username, bio and Discord user ID field
 - Avatar and background image uploads
 - Appearance controls: accent color, glass effect, dimming and blur
+- Animated studio with smooth page transitions, glow effects and hover motion
+- Reduced-motion accessibility support
 - Optional pixel styling, snow and star effects
 - Social link editor with platform presets
+- Music player with track title, direct audio URL or local audio upload
+- Standalone profile export with an embedded music player
 - Live profile preview
 - Three visual presets
 - Export a standalone profile as HTML
@@ -35,6 +39,14 @@ When GitHub Pages deployment is enabled, open:
 3. Customize your page in the studio.
 
 No package manager, build step or server is required for the current prototype.
+
+## Music notes
+
+Audio can be added with a direct MP3, OGG or WAV URL, or by uploading a local audio file up to 8 MB. Uploaded audio is stored in the profile data and included in exported HTML, which can make exports larger.
+
+Autoplay is only a best-effort option. Browsers commonly block autoplay with sound until a visitor interacts with the page, so visitors can always use the player controls.
+
+Only add audio you have the right to use.
 
 ## Data and privacy
 
