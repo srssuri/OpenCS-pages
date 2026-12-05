@@ -1,6 +1,6 @@
-# GUNSRIVAL
+# OpenCS Pages
 
-GUNSRIVAL is a free, customizable link-in-bio profile builder with a blue electric visual identity.
+OpenCS Pages is a free, customizable profile-page builder with an electric blue and ice-cyan visual identity.
 
 ## Current build
 
