@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d14">
+<title>GUNSRIVAL — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d14;--sidebar:#0b111a;--panel:#101a27;--panel2:#142233;--line:rgba(193,225,255,.09);--text:#f4f9ff;--muted:#91a5b9;--blue:#9bdcff;--blue2:#56b9f4;--glow:rgba(110,196,255,.18);font-family:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,rgba(73,163,226,.13),transparent 40%),var(--bg);color:var(--text);min-height:100vh}
+button,a{font:inherit}button{cursor:pointer}.layout{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+aside{background:rgba(9,15,23,.9);border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px;font-size:21px;font-weight:700;letter-spacing:-.7px}.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#d9f4ff,#66bdf2);display:grid;place-items:center;color:#07111b;font-weight:800;box-shadow:0 5px 25px var(--glow)}
+.search{margin:0 3px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:#0d1621;font-size:13px;display:flex;justify-content:space-between}
+.navgroup{display:grid;gap:5px}.navlabel{padding:0 12px 8px;color:#60768c;text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:700}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;color:#a8b8c9;text-decoration:none;font-size:13px;transition:.2s}.nav a:hover,.nav a.active{background:linear-gradient(100deg,rgba(132,207,255,.17),rgba(132,207,255,.045));color:#eaf8ff}.nav a.active{box-shadow:inset 2px 0 var(--blue)}.ico{width:18px;text-align:center;font-size:16px;color:#a4dfff}
+.sidebar-bottom{margin-top:auto;display:grid;gap:10px}.help{padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#132538,#0d1722)}.help b{font-size:12px}.help p{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0 12px}.help button{border:0;border-radius:9px;padding:8px 10px;background:#d8f2ff;color:#081522;font-size:11px;font-weight:700;width:100%}.user{display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid var(--line);font-size:12px}.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(145deg,#dff7ff,#6abbe9);display:grid;place-items:center;color:#0b1722;font-weight:700}.user small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+main{padding:35px clamp(22px,4vw,58px) 60px;max-width:1600px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}.eyebrow{font-size:11px;color:var(--blue);text-transform:uppercase;letter-spacing:1.7px;font-weight:700}.top h1{font-size:27px;letter-spacing:-.9px;margin:6px 0 0}.topright{display:flex;align-items:center;gap:10px}.iconbtn,.profilebtn{border:1px solid var(--line);background:#101a27;color:#d9eaff;border-radius:12px;padding:10px 13px}.profilebtn{display:flex;align-items:center;gap:9px;font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.sectionhead h2{font-size:15px;margin:0;font-weight:600}.subtle{font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat{background:linear-gradient(145deg,rgba(24,40,57,.95),rgba(14,24,36,.95));border:1px solid var(--line);border-radius:17px;padding:19px;min-height:125px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:var(--glow);filter:blur(25px);right:-45px;top:-45px}.stathead{display:flex;justify-content:space-between;color:#a9bdcf;font-size:11px}.staticon{color:var(--blue);font-size:16px}.value{font-size:25px;font-weight:700;letter-spacing:-1px;margin:13px 0 4px}.trend{font-size:10px;color:#8eddbb}.trend span{color:var(--muted);margin-left:4px}
+.contentgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.95fr);gap:16px;margin-top:25px}.panel{background:rgba(15,24,36,.9);border:1px solid var(--line);border-radius:18px;padding:20px}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.panelhead h2{font-size:14px;margin:0}.select{background:#111e2c;border:1px solid var(--line);border-radius:9px;color:#b8c9d8;padding:7px 10px;font-size:10px}
+.completion{display:flex;align-items:center;gap:10px;margin-bottom:15px}.progress{height:8px;border-radius:20px;background:#1e2b39;overflow:hidden;flex:1}.progress span{display:block;width:82%;height:100%;border-radius:20px;background:linear-gradient(90deg,#63bdf2,#c7efff);box-shadow:0 0 15px var(--glow)}.percent{font-size:11px;color:var(--blue)}
+.notice{padding:14px;border-radius:12px;background:rgba(119,194,239,.08);border:1px solid rgba(137,207,248,.12);display:flex;gap:11px;align-items:flex-start;margin-bottom:14px}.check{width:21px;height:21px;flex:none;border-radius:50%;display:grid;place-items:center;background:#b8eaff;color:#0a1a27;font-size:12px;font-weight:800}.notice b{font-size:12px}.notice p{font-size:10px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:9px}.task{padding:11px 12px;background:#121e2b;border:1px solid var(--line);border-radius:11px;font-size:11px;color:#d7e5f1;display:flex;gap:9px;align-items:center}.task .check{width:17px;height:17px;font-size:10px}
+.quick{display:grid;gap:9px}.quick button{width:100%;border:1px solid var(--line);border-radius:11px;background:#142131;color:#dceaf5;padding:11px 12px;text-align:left;font-size:11px;display:flex;align-items:center;gap:10px;transition:.2s}.quick button:hover{border-color:rgba(155,220,255,.4);background:#192d40}.quick button span{color:var(--blue);font-size:15px;width:18px}
+.chart{width:100%;height:160px;display:block;margin-top:6px}.chartlabels{display:flex;justify-content:space-between;color:#60788e;font-size:9px;margin-top:4px}
+.activity{margin-top:16px}.activityrow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:11px}.activityrow span:last-child{color:var(--muted);font-size:10px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.contentgrid{grid-template-columns:1fr}.sidepanel{display:grid;grid-template-columns:1fr 1fr;gap:15px}.sidepanel .panelhead{grid-column:1/-1}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}aside{height:auto;position:relative;padding:15px;gap:14px;border-right:0;border-bottom:1px solid var(--line)}.search,.navlabel,.sidebar-bottom{display:none}.navgroup{display:flex;overflow:auto}.nav a{white-space:nowrap;padding:9px}.brand{padding:0 5px}.nav{display:flex;gap:4px;overflow:auto}.nav a:not(.active){display:none}main{padding:25px 16px}.top{align-items:flex-start}.top h1{font-size:23px}.stats{gap:9px}.stat{padding:14px;min-height:112px}.value{font-size:21px}.sidepanel{display:block}.tasks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brandmark">G</div>gunsrival</div>
+  <div class="search">⌕ <span>Search features...</span><span>Ctrl K</span></div>
+  <div class="navgroup">
+    <div class="navlabel">Workspace</div>
+    <nav class="nav">
+      <a class="active" href="#overview"><span class="ico">◫</span> Overview</a>
+      <a href="#customize"><span class="ico">✦</span> Customize</a>
+      <a href="#links"><span class="ico">↗</span> Links</a>
+      <a href="#templates"><span class="ico">▧</span> Templates</a>
+      <a href="#analytics"><span class="ico">⌁</span> Analytics</a>
+    </nav>
+  </div>
+  <div class="navgroup">
+    <div class="navlabel">Account</div>
+    <nav class="nav">
+      <a href="#settings"><span class="ico">⚙</span> Settings</a>
+      <a href="#help"><span class="ico">◇</span> Help center</a>
+    </nav>
+  </div>
+  <div class="sidebar-bottom">
+    <div class="help"><b>Need a hand?</b><p>Find answers, tips and ways to make your page stand out.</p><button>Open help center ↗</button></div>
+    <div class="user"><div class="avatar">S</div><div><b>@s.u.ri</b><small>Free account</small></div><span style="margin-left:auto;color:#8298ac">⌄</span></div>
+  </div>
+</aside>
+<main id="overview">
+  <header class="top"><div><div class="eyebrow">Your workspace</div><h1>Account overview</h1></div><div class="topright"><button class="iconbtn" aria-label="Notifications">♧</button><button class="profilebtn"><div class="avatar" style="width:25px;height:25px">S</div> Dashboard⌄</button></div></header>
+  <div class="sectionhead"><h2>At a glance</h2><span class="subtle">Your profile at a glance</span></div>
+  <section class="stats">
+    <article class="stat"><div class="stathead">Username <span class="staticon">✎</span></div><div class="value" style="font-size:21px">s.u.ri</div><div class="subtle">Your public identity</div></article>
+    <article class="stat"><div class="stathead">Aliases <span class="staticon">♙</span></div><div class="value">0 used</div><div class="subtle">1 alias slot available</div></article>
+    <article class="stat"><div class="stathead">Profile ID <span class="staticon">⌗</span></div><div class="value">#000001</div><div class="subtle">Your GUNSRIVAL identifier</div></article>
+    <article class="stat"><div class="stathead">Profile views <span class="staticon">◉</span></div><div class="value">—</div><div class="subtle">Analytics coming soon</div></article>
+  </section>
+  <div class="contentgrid">
+    <section class="panel">
+      <div class="panelhead"><h2>Profile completion</h2><span class="subtle">Getting started</span></div>
+      <div class="completion"><div class="progress"><span></span></div><span class="percent">82%</span></div>
+      <div class="notice"><div class="check">✓</div><div><b>Your page is taking shape</b><p>Add a few finishing touches to make your GUNSRIVAL profile feel like yours.</p></div></div>
+      <div class="tasks">
+        <div class="task"><span class="check">✓</span> Choose a username</div>
+        <div class="task"><span class="check">✓</span> Upload an avatar</div>
+        <div class="task"><span class="check">✓</span> Add a description</div>
+        <div class="task"><span class="check">✓</span> Add your socials</div>
+        <div class="task"><span class="check" style="background:#263b4e;color:#a9dfff">+</span> Connect Discord</div>
+        <div class="task"><span class="check" style="background:#263b4e;color:#a9dfff">+</span> Pick a template</div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panelhead"><h2>Manage your page</h2><span class="subtle">Quick actions</span></div>
+      <div class="quick">
+        <button><span>✦</span> Customize appearance <span style="margin-left:auto">↗</span></button>
+        <button><span>↗</span> Manage social links <span style="margin-left:auto">↗</span></button>
+        <button><span>▧</span> Browse templates <span style="margin-left:auto">↗</span></button>
+        <button><span>⚙</span> Account settings <span style="margin-left:auto">↗</span></button>
+      </div>
+      <div class="activity"><div class="panelhead" style="margin:22px 0 7px"><h2>Connections</h2><span class="subtle">0 connected</span></div><div class="activityrow"><span>Discord</span><span>Not connected</span></div><div class="activityrow"><span>Google</span><span>Not connected</span></div></div>
+    </section>
+  </div>
+  <section class="panel" style="margin-top:16px" id="analytics">
+    <div class="panelhead"><div><h2>Profile activity</h2><div class="subtle" style="margin-top:5px">Your page performance will appear here</div></div><span class="select">Last 7 days⌄</span></div>
+    <svg class="chart" viewBox="0 0 900 160" preserveAspectRatio="none" aria-label="Empty profile activity chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8bd6ff" stop-opacity=".22"/><stop offset="1" stop-color="#8bd6ff" stop-opacity="0"/></linearGradient></defs><path d="M0 130 H900 M0 90 H900 M0 50 H900 M0 10 H900" stroke="rgba(170,205,235,.08)" fill="none" stroke-dasharray="4 7"/><path d="M0 130 C70 130 90 112 150 118 S240 135 300 92 S390 110 455 76 S560 105 620 65 S730 88 790 42 S850 55 900 28 L900 160 L0 160Z" fill="url(#area)"/><path d="M0 130 C70 130 90 112 150 118 S240 135 300 92 S390 110 455 76 S560 105 620 65 S730 88 790 42 S850 55 900 28" stroke="#8bd6ff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    <div class="chartlabels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+  </section>
+  <div style="text-align:center;color:#50677d;font-size:10px;margin-top:25px">GUNSRIVAL · YOUR SPACE, YOUR STYLE</div>
+</main>
+</div>
+<script>
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+</script>
+</body>
+</html>
