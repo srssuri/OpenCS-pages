@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06132c">
-<title>GUNSRIVAL — Studio</title>
+<title>OpenCS Pages — Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +25,7 @@ main{width:100%;max-width:1700px;margin:auto;padding:28px clamp(18px,3vw,46px) 4
 </style></head>
 <body><div class="app">
 <aside>
- <div class="brand"><div class="brandmark">G</div>gunsrival</div><div class="search">⌕ <span>Search features...</span><span>Ctrl K</span></div>
+ <div class="brand"><div class="brandmark">G</div>opencspages</div><div class="search">⌕ <span>Search features...</span><span>Ctrl K</span></div>
  <div class="navgroup"><div class="navlabel">WORKSPACE</div><nav class="nav" id="nav">
   <button class="active" data-page="dashboard"><span class="ico">◫</span>Dashboard</button>
   <button data-page="customize"><span class="ico">✦</span>Customize</button><button data-page="links"><span class="ico">↗</span>Links</button><button data-page="templates"><span class="ico">▧</span>Templates</button><button data-page="preview"><span class="ico">◉</span>Live preview</button>
@@ -34,7 +34,7 @@ main{width:100%;max-width:1700px;margin:auto;padding:28px clamp(18px,3vw,46px) 4
  <div class="sidebar-bottom"><div class="help"><b>Need help?</b><p>Your profile is yours. Customize it, save it and export it whenever you want.</p><button id="helpBtn">HOW IT WORKS</button></div><div class="user"><div class="avatar" id="sideAvatar">G</div><div><b id="sideName">@guest</b><small>Local workspace</small></div><span style="margin-left:auto;color:#85a9d3">⌄</span></div></div>
 </aside>
 <main>
-<header class="top"><div><div class="crumb">GUNSRIVAL / <b id="crumb">Dashboard</b></div><h1 id="pageTitle">Dashboard</h1></div><div class="topright"><button class="iconbtn" id="saveBtn" title="Save">↻</button><button class="profilebtn" id="topProfile"><div class="avatar" style="width:24px;height:24px" id="topAvatar">G</div><span id="topName">Guest</span>⌄</button></div></header>
+<header class="top"><div><div class="crumb">OpenCS Pages / <b id="crumb">Dashboard</b></div><h1 id="pageTitle">Dashboard</h1></div><div class="topright"><button class="iconbtn" id="saveBtn" title="Save">↻</button><button class="profilebtn" id="topProfile"><div class="avatar" style="width:24px;height:24px" id="topAvatar">G</div><span id="topName">Guest</span>⌄</button></div></header>
 
 <section class="page active" id="page-dashboard">
  <div class="stats">
@@ -44,13 +44,13 @@ main{width:100%;max-width:1700px;margin:auto;padding:28px clamp(18px,3vw,46px) 4
   <article class="stat"><div class="stathead">Profile views <span class="stat-icon">◉</span></div><div class="value">—</div><div class="statfoot">Available after backend setup</div></article>
  </div>
  <div class="grid">
-  <article class="panel welcome"><div class="welcome-copy"><div class="eyebrow">WELCOME TO GUNSRIVAL</div><h2>Your page. Your identity.</h2><p>Build a profile that feels unmistakably yours. Everything starts here.</p><button class="primary" data-goto="customize">Start customizing ↗</button></div></article>
+  <article class="panel welcome"><div class="welcome-copy"><div class="eyebrow">WELCOME TO OpenCS Pages</div><h2>Your page. Your identity.</h2><p>Build a profile that feels unmistakably yours. Everything starts here.</p><button class="primary" data-goto="customize">Start customizing ↗</button></div></article>
   <article class="panel"><div class="panelhead"><h2>Profile completion</h2><span class="muted" id="completionText">0%</span></div><div class="ringrow"><div class="ring" id="completionRing"><strong id="completionValue">0%<small>completed</small></strong></div><div class="ringcopy"><b id="completionLabel">Let's begin</b><p>Fill in your details and add a few links to finish your page.</p></div></div><div class="muted" id="completionSteps">0 OF 5 STEPS COMPLETED</div></article>
  </div>
  <div class="grid" style="margin-top:13px">
   <article class="panel"><div class="panelhead"><h2>Getting started</h2><span class="muted">YOUR CHECKLIST</span></div><div id="checklist"></div></article>
   <article class="panel"><div class="panelhead"><h2>Quick actions</h2><span class="muted">SHORTCUTS</span></div><div class="actions"><button data-goto="customize"><span class="actionicon">✦</span>Customize appearance<span class="arrow">↗</span></button><button data-goto="links"><span class="actionicon">↗</span>Manage social links<span class="arrow">↗</span></button><button data-goto="templates"><span class="actionicon">▧</span>Choose a template<span class="arrow">↗</span></button><button data-goto="preview"><span class="actionicon">◉</span>Preview your page<span class="arrow">↗</span></button></div></article>
- </div><div class="footer">GUNSRIVAL · YOUR SPACE, YOUR STYLE</div>
+ </div><div class="footer">OpenCS Pages · YOUR SPACE, YOUR STYLE</div>
 </section>
 
 <section class="page" id="page-customize">
@@ -91,13 +91,13 @@ main{width:100%;max-width:1700px;margin:auto;padding:28px clamp(18px,3vw,46px) 4
 
 <section class="page" id="page-preview">
  <div class="toolbar"><div><h2>Live profile preview</h2><div class="muted">This is how your exported profile page will look</div></div><button class="primary" id="exportHtmlTop">Export profile HTML ↓</button></div>
- <div class="preview-wrap"><div class="preview-card"><div class="panelhead"><h2>Preview</h2><span class="muted">RESPONSIVE</span></div><div id="profileMock" class="profile-mock"></div></div><article class="panel"><div class="panelhead"><h2>Publish your page</h2></div><p class="muted" style="line-height:1.7">GUNSRIVAL currently runs as a local-first editor. Export your profile as a standalone HTML file and host it anywhere that supports static websites.</p><button class="primary" id="exportHtml">Download profile.html</button><div style="height:10px"></div><button class="ghost" id="exportJson">Export editable JSON</button><div style="height:10px"></div><label class="field">Import profile JSON<input type="file" id="importJson" accept=".json,application/json"></label><div class="notice" style="margin-top:15px">The dashboard account system, online hosting and real analytics need a server/API. They are not simulated here.</div></article></div>
+ <div class="preview-wrap"><div class="preview-card"><div class="panelhead"><h2>Preview</h2><span class="muted">RESPONSIVE</span></div><div id="profileMock" class="profile-mock"></div></div><article class="panel"><div class="panelhead"><h2>Publish your page</h2></div><p class="muted" style="line-height:1.7">OpenCS Pages currently runs as a local-first editor. Export your profile as a standalone HTML file and host it anywhere that supports static websites.</p><button class="primary" id="exportHtml">Download profile.html</button><div style="height:10px"></div><button class="ghost" id="exportJson">Export editable JSON</button><div style="height:10px"></div><label class="field">Import profile JSON<input type="file" id="importJson" accept=".json,application/json"></label><div class="notice" style="margin-top:15px">The dashboard account system, online hosting and real analytics need a server/API. They are not simulated here.</div></article></div>
 </section>
 
 <section class="page" id="page-analytics">
  <div class="toolbar"><div><h2>Analytics</h2><div class="muted">Understand how people interact with your profile</div></div></div>
  <div class="stats"><article class="stat"><div class="stathead">Profile views</div><div class="value">—</div><div class="statfoot">Waiting for server analytics</div></article><article class="stat"><div class="stathead">Unique visitors</div><div class="value">—</div><div class="statfoot">Not collected locally</div></article><article class="stat"><div class="stathead">Link clicks</div><div class="value">—</div><div class="statfoot">Requires event tracking</div></article><article class="stat"><div class="stathead">Top referrer</div><div class="value">—</div><div class="statfoot">Requires event tracking</div></article></div>
- <div class="panel empty">Analytics will appear when GUNSRIVAL has its backend and hosted profile routes. No fake numbers are shown.</div>
+ <div class="panel empty">Analytics will appear when OpenCS Pages has its backend and hosted profile routes. No fake numbers are shown.</div>
 </section>
 
 <section class="page" id="page-settings">
@@ -111,7 +111,7 @@ main{width:100%;max-width:1700px;margin:auto;padding:28px clamp(18px,3vw,46px) 4
 </main></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const KEY="gunsrival.profile.v2",SNAP="gunsrival.snapshots.v1";
+const KEY="opencspages.profile.v2",SNAP="opencspages.snapshots.v1";
 const defaults={version:2,name:"guest",phrases:["Your page. Your identity."],avatar:"",background:"",discordId:"",theme:{accent:"#168dff",glass:.12,dim:.35,blur:16,pixel:false,snow:false,stars:false},links:[],template:"xenovia"};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const $=id=>document.getElementById(id);
@@ -152,7 +152,7 @@ function renderPreview(){const p=$("profileMock");p.innerHTML="";p.style.backgro
 function profileHtml(){const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const p=clone(profile),links=p.links.map(l=>{const u=safeUrl(l.url);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(iconMap[l.type]||"↗")+' '+esc(l.type)+'</a>':""}).join("");const bg=p.background?'background-image:linear-gradient(rgba(2,9,22,'+p.theme.dim+'),rgba(2,9,22,'+p.theme.dim+')),url("'+p.background+'");background-size:cover;background-position:center;':"";return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="'+esc(p.theme.accent)+'"><title>'+esc(p.name)+'</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:25px;background:#050d1c;color:#f5fbff;font:16px system-ui;'+bg+'}.card{width:min(520px,100%);padding:35px 25px;border:1px solid #ffffff24;border-radius:24px;background:rgba(8,25,48,'+p.theme.glass+');backdrop-filter:blur('+p.theme.blur+'px);text-align:center;box-shadow:0 20px 70px #0008}.av{width:94px;height:94px;border-radius:50%;object-fit:cover;border:2px solid '+esc(p.theme.accent)+';box-shadow:0 0 30px '+esc(p.theme.accent)+'66}h1{font-size:32px;margin:15px 0 7px}p{color:#c1d5ec;font-size:13px;line-height:1.6}nav{display:grid;gap:10px;margin-top:24px}a{padding:13px;border:1px solid #ffffff22;border-radius:12px;color:#f5fbff;text-decoration:none;background:#ffffff0b}a:hover{border-color:'+esc(p.theme.accent)+'}</style><main class="card">'+(p.avatar?'<img class="av" src="'+p.avatar+'" alt="">':'<div class="av" style="display:inline-grid;place-items:center;background:#12365f;font-size:30px">'+esc((p.name||"?")[0])+'</div>')+'<h1>'+esc(p.name)+'</h1><p>'+esc(p.phrases.join(" · "))+'</p><nav>'+links+'</nav></main></html>'}
 function download(name,data,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
 function exportHtml(){download("profile.html",profileHtml(),"text/html");notify("Profile HTML exported")}
-function exportJson(){download("gunsrival-profile.json",JSON.stringify(profile,null,2),"application/json");notify("JSON backup exported")}
+function exportJson(){download("opencspages-profile.json",JSON.stringify(profile,null,2),"application/json");notify("JSON backup exported")}
 $("exportHtml").onclick=exportHtml;$("exportHtmlTop").onclick=exportHtml;$("exportJson").onclick=exportJson;$("downloadBackup").onclick=exportJson;
 $("importJson").onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());profile=normalize(o);persist();fillCustomize();renderLinks();renderTemplates();renderPreview();notify("Profile imported")}catch{notify("Invalid profile JSON")}e.target.value=""};
 function saveSnapshot(){snapshots.unshift({date:Date.now(),profile:clone(profile)});snapshots=snapshots.slice(0,15);localStorage.setItem(SNAP,JSON.stringify(snapshots));renderSnapshots();notify("Snapshot saved")}
